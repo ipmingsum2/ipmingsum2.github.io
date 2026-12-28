@@ -5,6 +5,25 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [1.20.0] — 2026-12-28
+
+### Added
+
+- Add optional Apex private state frames and extra dispatch mixing. Each option
+  is independently selectable in the browser and native launcher, and increases
+  runtime work. Keep two program VMs and respect user output limits.
+- Assemble the runtime error label from build-specific numeric fragments instead
+  of emitting its complete plaintext literal. Reported errors keep the same text.
+- Assemble generated string data in bounded 256-byte pieces to reduce temporary
+  one-character table entries for large values. Keep decoder containment and
+  lazy private caches.
+- **Confidential** — withheld to avoid aiding deobfuscation.
+
+### Limits
+
+- Runtime state, API values and error branding remain observable. These changes
+  do not establish LeakD immunity or prove devirtualization resistance.
+
 ## [1.19.0] — 2026-12-28
 
 ### Added

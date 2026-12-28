@@ -164,7 +164,7 @@
   "auth.loginExpired": "Login expired. Try again.",
   "errors.engineDownload": "The private engine could not be downloaded.",
   "_help": "Edit values, keep keys and {placeholders}. Refresh the page to load changes. HTML is displayed as plain text. Keep Prometheus attribution visible. Engine/server diagnostics originate outside this file.",
-  "product.version": "1.19.0",
+  "product.version": "1.20.0",
   "logs.info": "info",
   "logs.warn": "warn",
   "logs.debug": "debug",
@@ -180,5 +180,9 @@
   "backend.limited": "Access is limited to approved Discord accounts.",
   "ui.changelog": "Changelog",
   "ui.studio_apex": "Apex",
-  "presets.StudioApex": "Two enhanced VMs · keyed call frames · higher runtime cost"
+  "presets.StudioApex": "Two enhanced VMs · keyed call frames · higher runtime cost",
+  "ui.apexStateFrames": "Private state frames",
+  "ui.apexDispatchMix": "Extra dispatch mixing",
+  "labels.apexStateFrames": "Apex only. Keep VM position, arguments and captures in a private per-call frame. Adds table accesses.",
+  "labels.apexDispatchMix": "Apex only. Add an independent dispatch routing stage. Increases work at each dispatch."
 }
