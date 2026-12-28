@@ -5,6 +5,19 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [1.17.0] — 2026-12-28
+
+### Changed
+
+- Vary generated VM helper calling conventions and local name assignment between
+  builds, including single-letter names, while retaining compact preset budgets.
+- **Confidential** — withheld to avoid aiding deobfuscation.
+
+### Limits
+
+- Formatting tools can rename locals again, and runtime values remain observable.
+  Randomized helper layouts do not establish confidentiality or LeakD immunity.
+
 ## [1.16.0] — 2026-12-28
 
 ### Changed
