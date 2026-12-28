@@ -5,6 +5,20 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [1.18.0] — 2026-12-28
+
+### Added
+
+- Randomize private VM storage layouts per build and combine eligible handlers
+  into small bounded groups. Retain compact preset limits and product behavior.
+- **Confidential** — withheld to avoid aiding deobfuscation.
+
+### Limits
+
+- Layout changes and grouping do not hide values from a runtime owner or prevent
+  formatters from assigning recognizable labels. Full Studio-product performance
+  still needs testing with the actual product.
+
 ## [1.17.0] — 2026-12-28
 
 ### Changed
