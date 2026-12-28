@@ -5,6 +5,26 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [1.19.0] — 2026-12-28
+
+### Added
+
+- Add Apex, a higher-cost preset with two enhanced VMs and keyed internal call
+  frames. Keep bounded padding and give the new tier its own automatic size limit.
+- Prefix escaping Luau runtime errors with `AlvinObf Script: ` and rethrow at
+  level zero. Show browser build errors with the same label at the start of each
+  console row, without an earlier level column.
+- **Confidential** — withheld to avoid aiding deobfuscation.
+
+### Limits
+
+- Roblox controls timestamps, icons and stack-trace formatting. The thrown message
+  starts with the requested label. Host/external code outside generated boundaries
+  is not renamed. The protected runtime wrapper targets Luau; classic Lua 5.1
+  output keeps its prior yielding behavior.
+- Apex increases structural obfuscation and runtime cost, not confidentiality or
+  guaranteed resistance to a deobfuscator. Test actual products in Studio.
+
 ## [1.18.0] — 2026-12-28
 
 ### Added
