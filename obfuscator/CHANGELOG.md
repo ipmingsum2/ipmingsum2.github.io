@@ -5,6 +5,25 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [1.20.1] — 2026-12-28
+
+### Fixed
+
+- Terminate VM execution with a real private nil value instead of reading a
+  randomly named missing application global. Remove repeated environment probes
+  and avoid failures or nontermination when an environment has an `__index` handler.
+- Preserve product-owned global accesses, ordinary API output and selected Apex
+  options. The fix applies to generated program VMs and helper VMs across presets.
+- Route unsupported expanding returns, call arguments, table tails and multiple
+  assignments in the beta Bytecode VM through the existing full-VM fallback.
+  Preserve parenthesized single-result calls and fixed-width native subset cases.
+- **Confidential** — withheld to avoid aiding deobfuscation.
+
+### Limits
+
+- This removes an unnecessary compiler dependency on application globals. It does
+  not prevent formatting, runtime instrumentation or observation of printed text.
+
 ## [1.20.0] — 2026-12-28
 
 ### Added
