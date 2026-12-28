@@ -164,7 +164,7 @@
   "auth.loginExpired": "Login expired. Try again.",
   "errors.engineDownload": "The private engine could not be downloaded.",
   "_help": "Edit values, keep keys and {placeholders}. Refresh the page to load changes. HTML is displayed as plain text. Keep Prometheus attribution visible. Engine/server diagnostics originate outside this file.",
-  "product.version": "1.18.0",
+  "product.version": "1.19.0",
   "logs.info": "info",
   "logs.warn": "warn",
   "logs.debug": "debug",
@@ -178,5 +178,7 @@
   "backend.cancelled": "Discord login was cancelled.",
   "backend.error": "Discord login could not be completed. Please try again.",
   "backend.limited": "Access is limited to approved Discord accounts.",
-  "ui.changelog": "Changelog"
+  "ui.changelog": "Changelog",
+  "ui.studio_apex": "Apex",
+  "presets.StudioApex": "Two enhanced VMs · keyed call frames · higher runtime cost"
 }
