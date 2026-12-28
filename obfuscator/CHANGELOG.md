@@ -5,6 +5,23 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [1.16.0] — 2026-12-28
+
+### Changed
+
+- Reduce generated file sizes with bounded preset padding and automatic,
+  source-scaled output ceilings. Higher presets receive larger allowances;
+  an explicit size limit overrides the default. Never truncate product code.
+- Remove the separate native plaintext memo adapters. Generated lookup caches
+  stay with their decoder in the VM; runtime return values remain observable.
+- **Confidential** — withheld to avoid aiding deobfuscation.
+
+### Limits
+
+- A runtime owner can still observe values returned by VM calls, environment
+  accesses and product APIs such as print. This reduces exposed interfaces and
+  duplicate caches; it does not prevent runtime dumping or protect client secrets.
+
 ## [1.15.0] — 2026-12-27
 
 ### Fixed
