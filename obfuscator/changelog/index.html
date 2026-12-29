@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851768039935">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851877467300">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851768039935" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851877467300" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851768039935" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851877467300" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851768039935" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851877467300" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -167,7 +167,7 @@
                         </li>
                         <li class="pr-4">
                             <a href="../../obfuscator/" class="pr-4">
-                                Alvin&#39;s Obfuscator
+                                Alvin&#39;s Obfuscator v​2.​2.​0
                             </a>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
@@ -188,6 +188,219 @@
 <p>Based on Prometheus by Elias Oelschner, <a href="https://github.com/prometheus-lua/Prometheus" class="outbound" target="_blank"><span>https://github.com/prometheus-lua/Prometheus</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></p>
 <p>Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.</p>
+<h2 id="220--2026-12-29">[2.2.0] — 2026-12-29</h2>
+<p>Release v2.2.0 supersedes the unreleased v2.0.0 and v2.1.0 candidates.</p>
+<h3 id="added">Added</h3>
+<ul>
+<li>
+<p>Add an output-engine selector: preset, enhanced control-flow flattening, or
+strict AO bytecode. Flattening uses the existing VM routing backend.</p>
+</li>
+<li>
+<p>Add AO bytecode layouts: compact rows, columnar operands, or shuffled operand
+positions. The AO1-prefixed payload carries real instruction and constant data.
+Its runtime uses no loadstring, Vmify fallback or decoder-boundary VM.</p>
+</li>
+<li>
+<p>Unsupported bytecode constructs fail with an explicit error while the previous
+output stays available. The shared parser/AST and subset IR frontend remain
+dependencies; this is not a fully independent compiler or a LeakD-proof claim.</p>
+</li>
+<li>
+<p>Expose engine/layout selection in the browser and CLI. Retain attribution.</p>
+</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li>
+<p>Unicode transport uses valid Plane 15 private-use characters in payload strings.
+Record keys and identifiers stay ASCII. Exclude combining, zero-width and bidi
+characters. UTF-8 round trips preserve distinct symbols; tofu-glyph appearance
+depends on the font and is not guaranteed across editors.</p>
+</li>
+<li>
+<p>AO payload transport is encoding, not encryption. Runtime data remains observable.</p>
+</li>
+</ul>
+<h3 id="validation">Validation</h3>
+<ul>
+<li>
+<p>All 94 WASM/unit tests pass, including AO layouts, Unicode round trips,
+unsupported-capture errors and existing preset behavior. Twenty native AO
+execution/strict-fallback checks pass. CLI AO and flattening builds compile
+with official Luau and print the expected result. Client/engine build passes.</p>
+</li>
+<li>
+<p>No deployment. This draft does not establish deobfuscation resistance.</p>
+</li>
+</ul>
+<h2 id="210--unreleased-superseded">[2.1.0] — Unreleased (superseded)</h2>
+<p>This supersedes the unreleased v2.0.0 draft. Production remains v1.20.1.</p>
+<h3 id="changed-1">Changed</h3>
+<ul>
+<li>
+<p>Split up to eight compiler-owned operand registers into private locals per
+emitted VM block. Import values needed before a definite write and export
+changed values before the next block runs. Vary bindings and transfer order
+per block/build instead of exposing a single register naming scheme everywhere.</p>
+</li>
+<li>
+<p>Apply this to the final VM stage in standard presets, including helper VMs
+using the shared compiler. Preserve product-owned tables, ordinary callbacks,
+nil arity, shared capture cells, coroutine suspension and error propagation.</p>
+</li>
+<li>
+<p>Exclude spill frames and registers captured by native closures anywhere in the
+emitted graph. Leave blocks with native abrupt control transfers unchanged.</p>
+</li>
+<li>
+<p>Disable closure-region dispatch in outer VMs that already execute another
+interpreter. Retain the VM depth, block-local operands and existing size limits.
+Super&#x27;s old region-enabled control exceeded the unchanged hot-loop limit;
+the revised default completed the isolated workload in 8.765 seconds.</p>
+</li>
+</ul>
+<h3 id="validation-and-limits">Validation and limits</h3>
+<ul>
+<li>
+<p>Validate transfers, conditional writes, parallel assignment, nil/false values,
+native capture exclusions and skipped control flow with differential checks.</p>
+</li>
+<li>
+<p>Pass 27 focused transfer checks, 38 product fixtures/seeds, 26 layout/staging
+checks, the 756-case VM behavior matrix and all 90 WASM/unit tests. Pass all
+27 preset size/performance checks under the existing limits. Final v2.1.0
+fixture and its parse/format/run round trip compile with official Luau and
+produce the same result. See BLOCK-OPERANDS.md for report stages and limits.</p>
+</li>
+<li>
+<p>Formatting preserves separate operand lifetimes and boundary transfers; this
+is a structural change, not a guarantee against data-flow analysis or runtime
+instrumentation. Ordinary values crossing product APIs remain observable.</p>
+</li>
+<li>
+<p>Local candidate only. No deployment, public release or archive replacement.</p>
+</li>
+</ul>
+<h2 id="200--unreleased-superseded">[2.0.0] — Unreleased (superseded)</h2>
+<p>This supersedes the unreleased v1.21.0 draft. Production remains v1.20.1.</p>
+<h3 id="changed-2">Changed</h3>
+<ul>
+<li>
+<p>Replace compiler-owned numeric capture registries, reference counts and proxy
+finalizers with native garbage-collected capture cells. Recursive and shared
+closures retain the same cell; clearing a local reference does not clear values
+held by another closure. Product-owned metatables and userdata are unaffected.</p>
+</li>
+<li>
+<p>Partition final-VM dispatch into at most four private handler-region closures,
+moving bodies without duplication. Regions share invocation-local registers
+and use the existing protected VM entry for escaping errors and coroutine yields.
+Regions execute consecutive steps while the next label remains in their range.
+Enable this by default only for unenhanced routing: enhanced-region experiments
+exceeded the existing Apex hot-loop budget and are not adopted as a default.</p>
+</li>
+<li>
+<p>Add an internal, default-off handler-table dispatch prototype for programs
+with at most sixteen original blocks. Larger programs retain the existing
+dispatcher. This is not enabled in released presets or exposed in the UI.</p>
+</li>
+<li>
+<p>Extend that prototype with function-reference continuations: handlers return
+the next handler, and the loop advances through function values. Keep the same
+bound/fallback and leave this experimental mode disabled in public presets.</p>
+</li>
+<li>
+<p>Add conservative direct-successor rewriting to the prototype. Preserve entry
+scratch values and retain lookup for unsupported control expressions or later
+scratch-register uses. This remains an internal, unadopted experiment.</p>
+</li>
+<li>
+<p>Extend direct successors through terminal position-write chains and constant
+register aliases. Preserve each condition&#x27;s original evaluation point and
+reject the complete rewrite when scratch-position uses cannot be mapped safely.</p>
+</li>
+<li>
+<p>Add internal, default-off bounded continuation chaining. Handlers may call
+their next handler directly, then return to the trampoline after a build-specific
+quantum of two to four handlers. Keep the budget invocation-local, preserving
+coroutine suspension and recursive VM entry without unbounded handler recursion.</p>
+</li>
+<li>
+<p>Add internal, default-off handler-local scratch positions for direct continuations.
+Each handler initializes its own position at entry; shared operand/capture state
+and the outer entry selector keep their existing behavior.</p>
+</li>
+<li>
+<p>Add internal, default-off entry-only lookup for fully direct handler graphs.
+Keep only marked function-entry addresses in the entry table; internal edges
+use successor references. Preserve the complete map if any edge needs lookup.</p>
+</li>
+<li>
+<p>Add internal, default-off object-identity entry addresses on restricted graphs.
+Rewrite only compiler-marked entry addresses and allocate the identities once
+per generated runtime. Product numeric constants remain ordinary numbers;
+unsupported graphs retain numeric entry/fallback behavior. These are identities,
+not cryptographic keys or a confidentiality guarantee.</p>
+</li>
+<li>
+<p>Remove generated proxy-service captures and unused registry/GC initializers
+from the native-cell VM. This changes capture representation, not encryption.</p>
+</li>
+<li>
+<p>Move up to two VM operands into two private register banks with independent
+build-specific slots. Product tables are unchanged. Keep the bank count bounded
+to limit startup allocations and nested-VM expansion.</p>
+</li>
+<li>
+<p>Apply operand banks only to the final program VM, avoiding repeated
+virtualization of the same private lookups in nested VM presets.</p>
+</li>
+<li>
+<p>Vary unenhanced dispatch between while and guarded-repeat execution forms.
+Enhanced routing retains while dispatch to bound nested-VM overhead. Preserve
+empty-entry behavior and evaluate the dispatch body once per step.</p>
+</li>
+<li>
+<p>Replace the VM&#x27;s positional runtime bootstrap with a sparse keyed record.
+Runtime field keys and local capture order vary between builds. Generated
+program VMs and isolated helper VMs use this construction across presets.</p>
+</li>
+<li>
+<p>Declare internal helper locals before separate initializer assignments,
+preserving recursive references without the old combined assignment shape.</p>
+</li>
+<li>
+<p>Preserve runtime expression evaluation order, module arguments, trailing nils,
+coroutine behavior and external callback signatures. Keep existing output caps.</p>
+</li>
+</ul>
+<h3 id="validation-and-limits-1">Validation and limits</h3>
+<ul>
+<li>
+<p>Add differential bootstrap controls for runtime capture order, recursive
+closures, nil arity, proxy fallback and the absence of the old positional
+wrapper. This changes structure, not string encryption.</p>
+</li>
+<li>
+<p>LeakD&#x27;s live Detector reports Unknown with 0% confidence for one synthetic
+numeric VM fixture. Its forced Prometheus tool still returns formatted VM
+output, so the candidate does not meet the rejection requirement. A live
+before/after classification comparison has not been performed.</p>
+</li>
+<li>
+<p>Forced-tool tests also accepted the native-cell, grouped, handler-table,
+continuation, direct-successor and chained-successor fixtures, retaining their
+VM structures. The bounded-chaining fixture was also accepted. None met the
+rejection gate; handler-local and entry-only dispatch were accepted as well.
+Object-identity entry addressing was also accepted, retaining its identity
+objects and VM loop. No tested candidate has met the rejection gate. See
+DISPATCH-DRAFT.md for details and the limits of using formatted output as a metric.</p>
+</li>
+<li>
+<p>This is an unreleased local candidate. Deployment remains paused.</p>
+</li>
+</ul>
 <h2 id="1201--2026-12-28">[1.20.1] — 2026-12-28</h2>
 <h3 id="fixed">Fixed</h3>
 <ul>
@@ -215,7 +428,7 @@ Preserve parenthesized single-result calls and fixed-width native subset cases.<
 not prevent formatting, runtime instrumentation or observation of printed text.</li>
 </ul>
 <h2 id="1200--2026-12-28">[1.20.0] — 2026-12-28</h2>
-<h3 id="added">Added</h3>
+<h3 id="added-1">Added</h3>
 <ul>
 <li>
 <p>Add optional Apex private state frames and extra dispatch mixing. Each option
@@ -241,7 +454,7 @@ lazy private caches.</p>
 do not establish LeakD immunity or prove devirtualization resistance.</li>
 </ul>
 <h2 id="1190--2026-12-28">[1.19.0] — 2026-12-28</h2>
-<h3 id="added-1">Added</h3>
+<h3 id="added-2">Added</h3>
 <ul>
 <li>
 <p>Add Apex, a higher-cost preset with two enhanced VMs and keyed internal call
@@ -270,7 +483,7 @@ guaranteed resistance to a deobfuscator. Test actual products in Studio.</p>
 </li>
 </ul>
 <h2 id="1180--2026-12-28">[1.18.0] — 2026-12-28</h2>
-<h3 id="added-2">Added</h3>
+<h3 id="added-3">Added</h3>
 <ul>
 <li>
 <p>Randomize private VM storage layouts per build and combine eligible handlers
@@ -287,7 +500,7 @@ formatters from assigning recognizable labels. Full Studio-product performance
 still needs testing with the actual product.</li>
 </ul>
 <h2 id="1170--2026-12-28">[1.17.0] — 2026-12-28</h2>
-<h3 id="changed">Changed</h3>
+<h3 id="changed-3">Changed</h3>
 <ul>
 <li>
 <p>Vary generated VM helper calling conventions and local name assignment between
@@ -303,7 +516,7 @@ builds, including single-letter names, while retaining compact preset budgets.</
 Randomized helper layouts do not establish confidentiality or LeakD immunity.</li>
 </ul>
 <h2 id="1160--2026-12-28">[1.16.0] — 2026-12-28</h2>
-<h3 id="changed-1">Changed</h3>
+<h3 id="changed-4">Changed</h3>
 <ul>
 <li>
 <p>Reduce generated file sizes with bounded preset padding and automatic,
@@ -342,7 +555,7 @@ prevent inspection of values in an attacker-controlled runtime or establish
 immunity to LeakD. Authoritative licensing must remain server-side.</li>
 </ul>
 <h2 id="1141--2026-11-14">[1.14.1] — 2026-11-14</h2>
-<h3 id="changed-2">Changed</h3>
+<h3 id="changed-5">Changed</h3>
 <ul>
 <li>
 <p>Cloud Store (Beta) loaders are now virtualized. The previous release obfuscated
@@ -359,7 +572,7 @@ stay on your server.</p>
 </li>
 </ul>
 <h2 id="1140--2026-11-12">[1.14.0] — 2026-11-12</h2>
-<h3 id="changed-3">Changed</h3>
+<h3 id="changed-6">Changed</h3>
 <ul>
 <li>
 <p>Cloud Store (Beta) loaders are now obfuscated. The loader you paste into your
@@ -383,7 +596,7 @@ expect the blob&#x27;s JSON <em>text</em>; it is now emitted as a string, so pub
 supported module succeeds and returns the loader.</li>
 </ul>
 <h2 id="1131--2026-11-06">[1.13.1] — 2026-11-06</h2>
-<h3 id="changed-4">Changed</h3>
+<h3 id="changed-7">Changed</h3>
 <ul>
 <li>
 <p>Cloud Store (Beta) now accepts module-style scripts. The bytecode VM previously
@@ -397,7 +610,7 @@ compiles table constructors and table-field function definitions
 </li>
 </ul>
 <h2 id="1130--2026-10-31">[1.13.0] — 2026-10-31</h2>
-<h3 id="added-3">Added</h3>
+<h3 id="added-4">Added</h3>
 <ul>
 <li>
 <p>Cloud Store (Beta): an owner-only way to keep a product&#x27;s code off the client
@@ -413,7 +626,7 @@ license must stay on your server.</p>
 </li>
 </ul>
 <h2 id="1121--2026-10-31">[1.12.1] — 2026-10-31</h2>
-<h3 id="added-4">Added</h3>
+<h3 id="added-5">Added</h3>
 <ul>
 <li>
 <p>The Bytecode VM (Beta) now compiles function definitions and calls to bytecode,
@@ -423,7 +636,7 @@ so more real code runs through the pure-Lua interpreter instead of falling back.
 <p><strong>Confidential</strong> — withheld to avoid aiding deobfuscation.</p>
 </li>
 </ul>
-<h3 id="changed-5">Changed</h3>
+<h3 id="changed-8">Changed</h3>
 <ul>
 <li>
 <p>Strengthen the Bytecode VM (Beta) mode. It previously emitted a thin layer that
@@ -436,7 +649,7 @@ product strings are no longer present in plaintext.</p>
 </li>
 </ul>
 <h2 id="1120--2026-10-31">[1.12.0] — 2026-10-31</h2>
-<h3 id="added-5">Added</h3>
+<h3 id="added-6">Added</h3>
 <ul>
 <li>
 <p>Bytecode VM (Beta): a new experimental, opt-in protection mode. It is off by
@@ -450,7 +663,7 @@ it uses.</p>
 </li>
 </ul>
 <h2 id="1110--2026-10-17">[1.11.0] — 2026-10-17</h2>
-<h3 id="changed-6">Changed</h3>
+<h3 id="changed-9">Changed</h3>
 <ul>
 <li>
 <p>Harden the virtual machine against pattern-based deobfuscators. Routing and
@@ -461,7 +674,7 @@ output behaviour are unchanged.</p>
 </li>
 </ul>
 <h2 id="1100--2026-10-16">[1.10.0] — 2026-10-16</h2>
-<h3 id="added-6">Added</h3>
+<h3 id="added-7">Added</h3>
 <ul>
 <li>
 <p>MemeDump: an anti-dump pass in the Super and StudioUltra modes that frustrates
@@ -473,13 +686,13 @@ and whoever runs the script can still observe the values it uses.</p>
 </li>
 </ul>
 <h2 id="190--2026-10-16">[1.9.0] — 2026-10-16</h2>
-<h3 id="added-7">Added</h3>
+<h3 id="added-8">Added</h3>
 <ul>
 <li><code translate="no" v-pre>StudioUltra</code> preset: a maximum-cost mode with two VM layers (no third) and the
 widest opaque-predicate coverage. It is heavier and slower than Super, so keep
 frequently executed game logic out of it.</li>
 </ul>
-<h3 id="changed-7">Changed</h3>
+<h3 id="changed-10">Changed</h3>
 <ul>
 <li>
 <p>Strengthen the automatic obfuscation again. Generated output stays functionally
@@ -490,7 +703,7 @@ identical for your scripts.</p>
 </li>
 </ul>
 <h2 id="180--2026-10-11">[1.8.0] — 2026-10-11</h2>
-<h3 id="changed-8">Changed</h3>
+<h3 id="changed-11">Changed</h3>
 <ul>
 <li>
 <p>Strengthen the automatic obfuscation further. Generated output stays
@@ -506,7 +719,7 @@ Other approved users still see the redacted copy.</p>
 </li>
 </ul>
 <h2 id="170--2026-10-10">[1.7.0] — 2026-10-10</h2>
-<h3 id="changed-9">Changed</h3>
+<h3 id="changed-12">Changed</h3>
 <ul>
 <li>
 <p>Strengthen automatic obfuscation so injected guards resist common static
@@ -525,7 +738,7 @@ The owner sees full release notes; others see a redacted copy from the Worker.</
 <li><strong>Confidential</strong> — withheld to avoid aiding deobfuscation.</li>
 </ul>
 <h2 id="160--2026-10-10">[1.6.0] — 2026-10-10</h2>
-<h3 id="changed-10">Changed</h3>
+<h3 id="changed-13">Changed</h3>
 <ul>
 <li>
 <p>Integrate the payload vault into the final VM and refresh string protection
@@ -596,7 +809,7 @@ browser processing through WASM. Prometheus attribution retained on the platform
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                             <span>
                                 <span class="block text-xs font-normal text-base-text-muted">Previous</span>
-                                <span class="block mt-1">Alvin&#39;s Obfuscator</span>
+                                <span class="block mt-1">Alvin&#39;s Obfuscator v​2.​2.​0</span>
                             </span>
                         </a>
                     </div>

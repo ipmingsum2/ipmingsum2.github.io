@@ -5,6 +5,151 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [2.2.0] — 2026-12-29
+
+Release v2.2.0 supersedes the unreleased v2.0.0 and v2.1.0 candidates.
+
+### Added
+
+- Add an output-engine selector: preset, enhanced control-flow flattening, or
+  strict AO bytecode. Flattening uses the existing VM routing backend.
+- Add AO bytecode layouts: compact rows, columnar operands, or shuffled operand
+  positions. The AO1-prefixed payload carries real instruction and constant data.
+  Its runtime uses no loadstring, Vmify fallback or decoder-boundary VM.
+- Unsupported bytecode constructs fail with an explicit error while the previous
+  output stays available. The shared parser/AST and subset IR frontend remain
+  dependencies; this is not a fully independent compiler or a LeakD-proof claim.
+- Expose engine/layout selection in the browser and CLI. Retain attribution.
+
+### Changed
+
+- Unicode transport uses valid Plane 15 private-use characters in payload strings.
+  Record keys and identifiers stay ASCII. Exclude combining, zero-width and bidi
+  characters. UTF-8 round trips preserve distinct symbols; tofu-glyph appearance
+  depends on the font and is not guaranteed across editors.
+- AO payload transport is encoding, not encryption. Runtime data remains observable.
+
+### Validation
+
+- All 94 WASM/unit tests pass, including AO layouts, Unicode round trips,
+  unsupported-capture errors and existing preset behavior. Twenty native AO
+  execution/strict-fallback checks pass. CLI AO and flattening builds compile
+  with official Luau and print the expected result. Client/engine build passes.
+- No deployment. This draft does not establish deobfuscation resistance.
+
+## [2.1.0] — Unreleased (superseded)
+
+This supersedes the unreleased v2.0.0 draft. Production remains v1.20.1.
+
+### Changed
+
+- Split up to eight compiler-owned operand registers into private locals per
+  emitted VM block. Import values needed before a definite write and export
+  changed values before the next block runs. Vary bindings and transfer order
+  per block/build instead of exposing a single register naming scheme everywhere.
+- Apply this to the final VM stage in standard presets, including helper VMs
+  using the shared compiler. Preserve product-owned tables, ordinary callbacks,
+  nil arity, shared capture cells, coroutine suspension and error propagation.
+- Exclude spill frames and registers captured by native closures anywhere in the
+  emitted graph. Leave blocks with native abrupt control transfers unchanged.
+- Disable closure-region dispatch in outer VMs that already execute another
+  interpreter. Retain the VM depth, block-local operands and existing size limits.
+  Super's old region-enabled control exceeded the unchanged hot-loop limit;
+  the revised default completed the isolated workload in 8.765 seconds.
+
+### Validation and limits
+
+- Validate transfers, conditional writes, parallel assignment, nil/false values,
+  native capture exclusions and skipped control flow with differential checks.
+- Pass 27 focused transfer checks, 38 product fixtures/seeds, 26 layout/staging
+  checks, the 756-case VM behavior matrix and all 90 WASM/unit tests. Pass all
+  27 preset size/performance checks under the existing limits. Final v2.1.0
+  fixture and its parse/format/run round trip compile with official Luau and
+  produce the same result. See BLOCK-OPERANDS.md for report stages and limits.
+- Formatting preserves separate operand lifetimes and boundary transfers; this
+  is a structural change, not a guarantee against data-flow analysis or runtime
+  instrumentation. Ordinary values crossing product APIs remain observable.
+- Local candidate only. No deployment, public release or archive replacement.
+
+## [2.0.0] — Unreleased (superseded)
+
+This supersedes the unreleased v1.21.0 draft. Production remains v1.20.1.
+
+### Changed
+
+- Replace compiler-owned numeric capture registries, reference counts and proxy
+  finalizers with native garbage-collected capture cells. Recursive and shared
+  closures retain the same cell; clearing a local reference does not clear values
+  held by another closure. Product-owned metatables and userdata are unaffected.
+- Partition final-VM dispatch into at most four private handler-region closures,
+  moving bodies without duplication. Regions share invocation-local registers
+  and use the existing protected VM entry for escaping errors and coroutine yields.
+  Regions execute consecutive steps while the next label remains in their range.
+  Enable this by default only for unenhanced routing: enhanced-region experiments
+  exceeded the existing Apex hot-loop budget and are not adopted as a default.
+- Add an internal, default-off handler-table dispatch prototype for programs
+  with at most sixteen original blocks. Larger programs retain the existing
+  dispatcher. This is not enabled in released presets or exposed in the UI.
+- Extend that prototype with function-reference continuations: handlers return
+  the next handler, and the loop advances through function values. Keep the same
+  bound/fallback and leave this experimental mode disabled in public presets.
+- Add conservative direct-successor rewriting to the prototype. Preserve entry
+  scratch values and retain lookup for unsupported control expressions or later
+  scratch-register uses. This remains an internal, unadopted experiment.
+- Extend direct successors through terminal position-write chains and constant
+  register aliases. Preserve each condition's original evaluation point and
+  reject the complete rewrite when scratch-position uses cannot be mapped safely.
+- Add internal, default-off bounded continuation chaining. Handlers may call
+  their next handler directly, then return to the trampoline after a build-specific
+  quantum of two to four handlers. Keep the budget invocation-local, preserving
+  coroutine suspension and recursive VM entry without unbounded handler recursion.
+- Add internal, default-off handler-local scratch positions for direct continuations.
+  Each handler initializes its own position at entry; shared operand/capture state
+  and the outer entry selector keep their existing behavior.
+- Add internal, default-off entry-only lookup for fully direct handler graphs.
+  Keep only marked function-entry addresses in the entry table; internal edges
+  use successor references. Preserve the complete map if any edge needs lookup.
+- Add internal, default-off object-identity entry addresses on restricted graphs.
+  Rewrite only compiler-marked entry addresses and allocate the identities once
+  per generated runtime. Product numeric constants remain ordinary numbers;
+  unsupported graphs retain numeric entry/fallback behavior. These are identities,
+  not cryptographic keys or a confidentiality guarantee.
+- Remove generated proxy-service captures and unused registry/GC initializers
+  from the native-cell VM. This changes capture representation, not encryption.
+- Move up to two VM operands into two private register banks with independent
+  build-specific slots. Product tables are unchanged. Keep the bank count bounded
+  to limit startup allocations and nested-VM expansion.
+- Apply operand banks only to the final program VM, avoiding repeated
+  virtualization of the same private lookups in nested VM presets.
+- Vary unenhanced dispatch between while and guarded-repeat execution forms.
+  Enhanced routing retains while dispatch to bound nested-VM overhead. Preserve
+  empty-entry behavior and evaluate the dispatch body once per step.
+- Replace the VM's positional runtime bootstrap with a sparse keyed record.
+  Runtime field keys and local capture order vary between builds. Generated
+  program VMs and isolated helper VMs use this construction across presets.
+- Declare internal helper locals before separate initializer assignments,
+  preserving recursive references without the old combined assignment shape.
+- Preserve runtime expression evaluation order, module arguments, trailing nils,
+  coroutine behavior and external callback signatures. Keep existing output caps.
+
+### Validation and limits
+
+- Add differential bootstrap controls for runtime capture order, recursive
+  closures, nil arity, proxy fallback and the absence of the old positional
+  wrapper. This changes structure, not string encryption.
+- LeakD's live Detector reports Unknown with 0% confidence for one synthetic
+  numeric VM fixture. Its forced Prometheus tool still returns formatted VM
+  output, so the candidate does not meet the rejection requirement. A live
+  before/after classification comparison has not been performed.
+- Forced-tool tests also accepted the native-cell, grouped, handler-table,
+  continuation, direct-successor and chained-successor fixtures, retaining their
+  VM structures. The bounded-chaining fixture was also accepted. None met the
+  rejection gate; handler-local and entry-only dispatch were accepted as well.
+  Object-identity entry addressing was also accepted, retaining its identity
+  objects and VM loop. No tested candidate has met the rejection gate. See
+  DISPATCH-DRAFT.md for details and the limits of using formatted output as a metric.
+- This is an unreleased local candidate. Deployment remains paused.
+
 ## [1.20.1] — 2026-12-28
 
 ### Fixed
