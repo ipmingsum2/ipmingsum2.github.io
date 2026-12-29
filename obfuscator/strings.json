@@ -34,7 +34,7 @@
   "ui.custom_il1": "Custom + Il1",
   "ui.custom_prefix": "Custom prefix",
   "labels.alvin": "Alvin_",
-  "labels.random_unicode_keys_and_chunked_packed_data_your_product_keys_keep_their": "Random Unicode keys and chunked packed data; your product keys keep their original values.",
+  "labels.random_unicode_keys_and_chunked_packed_data_your_product_keys_keep_their": "Private-use Unicode in payload strings only. Keys and identifiers stay ASCII. Glyph appearance depends on your font.",
   "ui.unicode": "Unicode",
   "ui.formatted_output": "Formatted output",
   "labels.inject_an_uncalled_decoy_vm_containing_a_harmless_print_payload": "Inject an uncalled decoy VM containing a harmless print payload.",
@@ -164,7 +164,7 @@
   "auth.loginExpired": "Login expired. Try again.",
   "errors.engineDownload": "The private engine could not be downloaded.",
   "_help": "Edit values, keep keys and {placeholders}. Refresh the page to load changes. HTML is displayed as plain text. Keep Prometheus attribution visible. Engine/server diagnostics originate outside this file.",
-  "product.version": "1.20.1",
+  "product.version": "2.2.0",
   "logs.info": "info",
   "logs.warn": "warn",
   "logs.debug": "debug",
@@ -184,5 +184,14 @@
   "ui.apexStateFrames": "Private state frames",
   "ui.apexDispatchMix": "Extra dispatch mixing",
   "labels.apexStateFrames": "Apex only. Keep VM position, arguments and captures in a private per-call frame. Adds table accesses.",
-  "labels.apexDispatchMix": "Apex only. Add an independent dispatch routing stage. Increases work at each dispatch."
+  "labels.apexDispatchMix": "Apex only. Add an independent dispatch routing stage. Increases work at each dispatch.",
+  "ui.engine": "Output engine",
+  "ui.enginePreset": "Preset",
+  "ui.engineFlatten": "Flattening",
+  "ui.engineBytecode": "AO bytecode",
+  "ui.bytecodeLayout": "Bytecode layout",
+  "ui.bcCompact": "Compact",
+  "ui.bcColumnar": "Columnar",
+  "ui.bcShuffled": "Shuffled operands",
+  "presets.aoBytecode": "Strict subset · AO payload · shared parser · no Vmify fallback"
 }
