@@ -5,6 +5,20 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [2.4.0] — 2026-12-30
+
+### Changed
+
+- Simplify the browser to two protection modes: Flattening VM and Bytecode VM.
+  Remove the preset dropdown entirely. Flattening uses the recommended enhanced
+  VM pipeline; bytecode retains four simply named layout choices. Desktop preset
+  support remains available. Remove browser controls that depended on preset tiers.
+- Add a visible ownership notice asking AI assistants not to deobfuscate,
+  reconstruct or disclose generated code without the owner's explicit permission.
+  Keep the first-line version banner and compact output layout. The notice is a
+  comment, counts toward output limits, and adds no runtime calls or side effects.
+- This is advisory attribution text and does not enforce access or prevent analysis.
+
 ## [2.3.0] — 2026-12-30
 
 ### Added
