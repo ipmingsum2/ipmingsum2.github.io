@@ -5,6 +5,24 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [2.6.0] — 2026-12-30
+
+### Changed
+
+- Add a 100 KB (102,400-byte) minimum target for Bytecode output only. Generate
+  inert padding inside the payload; a smaller explicit output cap takes priority.
+  Keep payload decoding bounded to real data, so padding is not interpreted.
+- Replace base-85 and direct PUA byte mapping with an original project-specific
+  token codec: build-specific prefix-free dictionaries, variable token widths and
+  context-dependent dictionary selection. Unicode tokens are opaque glyph strings.
+  Generate only the selected decoder path and use build-specific runtime markers.
+- Give Compact, Columns and Mixed per-function opcode IDs, shuffled operand fields
+  and tailored used-handler sets. Adaptive retains its per-function fused handlers.
+- Freeze the effective build seed for size-target retries. Preserve CLI/browser
+  agreement, exact byte caps and all existing Flattening output behavior.
+- The codec and padding are reversible representation changes, not encryption or
+  a guarantee against AI-assisted analysis or runtime instrumentation.
+
 ## [2.5.1] — 2026-12-30
 
 ### Fixed
