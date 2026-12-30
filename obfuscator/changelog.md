@@ -5,6 +5,32 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [2.5.0] — 2026-12-30
+
+### Changed
+
+- Replace AO1 hexadecimal/text-array transport with AO2 binary frames, bounded
+  varints and a per-build shuffled base-85 alphabet, or payload-only PUA transport.
+  Frame each prototype separately and parse/cache it only when invoked. All
+  Bytecode presets now keep remapped constant pools per prototype.
+- Extend Flattening handler fusion to six members, 64 statements and 64 fusions,
+  retaining call/loop/return/entry barriers. Single-VM Flattening also partitions
+  its dispatcher into up to six private closure regions at up to three tree
+  levels. Keep multi-VM stacks free of extra region calls to bound runtime cost.
+- Support scoped do blocks in the strict AO frontend, preserving local lifetimes.
+- Restore mode-specific preset choices: seven Flattening presets and four Bytecode
+  presets. Display only the selected mode's preset dropdown and preserve each
+  mode's selection when switching. Keep the two protection modes.
+- Enable LOLvm for Bytecode VM. Compile its inert function into an unused AO
+  prototype within the same payload, with bounded arithmetic filler. Normal
+  execution never calls the decoy. Preserve the below-1-MB omission rule and
+  optional-padding retries that enforce output size limits.
+- Move the ownership sentence from a header comment into the input AST before
+  obfuscation. Bytecode carries it in its payload; Flattening processes it through
+  its existing string/VM steps. Preserve the first-line version banner.
+- These are decoy/notice integration changes. AO2 remains transport encoding;
+  they do not provide encryption, confidentiality or analysis-prevention claims.
+
 ## [2.4.0] — 2026-12-30
 
 ### Changed
