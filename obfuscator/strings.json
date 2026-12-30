@@ -164,7 +164,7 @@
   "auth.loginExpired": "Login expired. Try again.",
   "errors.engineDownload": "The private engine could not be downloaded.",
   "_help": "Edit values, keep keys and {placeholders}. Refresh the page to load changes. HTML is displayed as plain text. Keep Prometheus attribution visible. Engine/server diagnostics originate outside this file.",
-  "product.version": "2.5.1",
+  "product.version": "2.6.0",
   "logs.info": "info",
   "logs.warn": "warn",
   "logs.debug": "debug",
@@ -196,5 +196,5 @@
   "presets.aoBytecode": "Strict subset · AO payload · shared parser · no Vmify fallback",
   "ui.bcAdaptive": "Adaptive",
   "modes.flattening": "Full Luau support with enhanced VM routing",
-  "modes.bytecode": "Instruction VM with an AO payload. Supports a strict Luau subset."
+  "modes.bytecode": "Custom instruction VM. 100 KB minimum output unless a smaller limit is set. Strict Luau subset."
 }
