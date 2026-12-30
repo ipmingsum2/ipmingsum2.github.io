@@ -5,6 +5,15 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [2.5.1] — 2026-12-30
+
+### Fixed
+
+- Capture AO2 loader helpers before executing the product. Lazy prototype loading
+  keeps working when a product replaces string/table/number/assert/type globals.
+  Product global lookups still use the product environment. Add the reproduced
+  failure as a native execution fixture across all four presets and both transports.
+
 ## [2.5.0] — 2026-12-30
 
 ### Changed
