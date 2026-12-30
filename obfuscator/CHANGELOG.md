@@ -5,6 +5,34 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [2.3.0] — 2026-12-30
+
+### Added
+
+- Make Adaptive fusion the default AO bytecode layout. Specialize opcode maps and
+  operand positions per function, with up to four fused handler templates and
+  thirty-two instruction pairs per function. Keep calls and control transfers as
+  boundaries and remap all branch destinations to whole instruction groups.
+- Give each function a shuffled local constant pool with remapped operands,
+  replacing Adaptive's shared global pool. Retain compact/columnar/shuffled modes.
+- Select the specialized function dispatcher once at entry, outside its loop.
+- Preserve the AO payload and optional PUA transport; the runtime remains native
+  Lua without loadstring, Vmify fallback or decoder-boundary virtualization.
+
+### Limits
+
+- Formatting preserves these semantic layouts, but the runtime and data still
+  ship together. No AI-immunity, confidentiality or measured hardness claim.
+- Released with authenticated engine delivery; public Pages contains the interface only.
+
+### Validation
+
+- Pass 218 native AO execution/strict-subset checks, all 95 WASM/unit tests,
+  and a later five-test WASM run with multiple prototypes. Preserve branch, loop,
+  yield, error and nil-return behavior. Client/engine build and default adaptive
+  CLI compiler gate pass. A three-seed, two-function hot-loop sample executes
+  correctly; see AO-BYTECODE.md for size/runtime figures and assessment limits.
+
 ## [2.2.0] — 2026-12-29
 
 Release v2.2.0 supersedes the unreleased v2.0.0 and v2.1.0 candidates.
@@ -35,7 +63,7 @@ Release v2.2.0 supersedes the unreleased v2.0.0 and v2.1.0 candidates.
   unsupported-capture errors and existing preset behavior. Twenty native AO
   execution/strict-fallback checks pass. CLI AO and flattening builds compile
   with official Luau and print the expected result. Client/engine build passes.
-- No deployment. This draft does not establish deobfuscation resistance.
+- Released to Cloudflare and GitHub Pages. No deobfuscation resistance is established.
 
 ## [2.1.0] — Unreleased (superseded)
 
