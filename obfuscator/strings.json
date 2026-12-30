@@ -164,7 +164,7 @@
   "auth.loginExpired": "Login expired. Try again.",
   "errors.engineDownload": "The private engine could not be downloaded.",
   "_help": "Edit values, keep keys and {placeholders}. Refresh the page to load changes. HTML is displayed as plain text. Keep Prometheus attribution visible. Engine/server diagnostics originate outside this file.",
-  "product.version": "2.2.0",
+  "product.version": "2.3.0",
   "logs.info": "info",
   "logs.warn": "warn",
   "logs.debug": "debug",
@@ -193,5 +193,6 @@
   "ui.bcCompact": "Compact",
   "ui.bcColumnar": "Columnar",
   "ui.bcShuffled": "Shuffled operands",
-  "presets.aoBytecode": "Strict subset · AO payload · shared parser · no Vmify fallback"
+  "presets.aoBytecode": "Strict subset · AO payload · shared parser · no Vmify fallback",
+  "ui.bcAdaptive": "Adaptive fusion"
 }

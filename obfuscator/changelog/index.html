@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851877467300">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.851947928543">
 
     <!-- See retype.com -->
     <meta name="generator" content="Retype 4.6.0">
@@ -38,11 +38,11 @@
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
     <link id="retype-favicon" rel="icon" href="../../favicon.ico" />
-    <link href="../../resources/css/retype.css?v=4.6.0.851877467300" rel="stylesheet">
+    <link href="../../resources/css/retype.css?v=4.6.0.851947928543" rel="stylesheet">
 
-    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851877467300" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../../resources/js/config.js?v=4.6.0.851947928543" data-turbo-eval="false" defer></script>
     <script data-cfasync="false" src="../../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851877467300" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../../resources/js/lunr.js?v=4.6.0.851947928543" data-turbo-eval="false" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -167,7 +167,7 @@
                         </li>
                         <li class="pr-4">
                             <a href="../../obfuscator/" class="pr-4">
-                                Alvin&#39;s Obfuscator v​2.​2.​0
+                                Alvin&#39;s Obfuscator v​2.​3.​0
                             </a>
                             <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"/>
@@ -188,9 +188,48 @@
 <p>Based on Prometheus by Elias Oelschner, <a href="https://github.com/prometheus-lua/Prometheus" class="outbound" target="_blank"><span>https://github.com/prometheus-lua/Prometheus</span><svg xmlns="http://www.w3.org/2000/svg" class="retype-outbound-trigger docs-icon ml-1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><path d="M15.5 2.25a.75.75 0 0 1 .75-.75h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V4.06l-6.22 6.22a.75.75 0 1 1-1.06-1.06L19.94 3h-3.69a.75.75 0 0 1-.75-.75Z"/><path d="M2.5 4.25c0-.966.784-1.75 1.75-1.75h8.5a.75.75 0 0 1 0 1.5h-8.5a.25.25 0 0 0-.25.25v15.5c0 .138.112.25.25.25h15.5a.25.25 0 0 0 .25-.25v-8.5a.75.75 0 0 1 1.5 0v8.5a1.75 1.75 0 0 1-1.75 1.75H4.25a1.75 1.75 0 0 1-1.75-1.75V4.25Z"/></g></svg></a></p>
 <p>Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.</p>
+<h2 id="230--2026-12-30">[2.3.0] — 2026-12-30</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li>
+<p>Make Adaptive fusion the default AO bytecode layout. Specialize opcode maps and
+operand positions per function, with up to four fused handler templates and
+thirty-two instruction pairs per function. Keep calls and control transfers as
+boundaries and remap all branch destinations to whole instruction groups.</p>
+</li>
+<li>
+<p>Give each function a shuffled local constant pool with remapped operands,
+replacing Adaptive&#x27;s shared global pool. Retain compact/columnar/shuffled modes.</p>
+</li>
+<li>
+<p>Select the specialized function dispatcher once at entry, outside its loop.</p>
+</li>
+<li>
+<p>Preserve the AO payload and optional PUA transport; the runtime remains native
+Lua without loadstring, Vmify fallback or decoder-boundary virtualization.</p>
+</li>
+</ul>
+<h3 id="limits">Limits</h3>
+<ul>
+<li>
+<p>Formatting preserves these semantic layouts, but the runtime and data still
+ship together. No AI-immunity, confidentiality or measured hardness claim.</p>
+</li>
+<li>
+<p>Released with authenticated engine delivery; public Pages contains the interface only.</p>
+</li>
+</ul>
+<h3 id="validation">Validation</h3>
+<ul>
+<li>Pass 218 native AO execution/strict-subset checks, all 95 WASM/unit tests,
+and a later five-test WASM run with multiple prototypes. Preserve branch, loop,
+yield, error and nil-return behavior. Client/engine build and default adaptive
+CLI compiler gate pass. A three-seed, two-function hot-loop sample executes
+correctly; see AO-BYTECODE.md for size/runtime figures and assessment limits.</li>
+</ul>
 <h2 id="220--2026-12-29">[2.2.0] — 2026-12-29</h2>
 <p>Release v2.2.0 supersedes the unreleased v2.0.0 and v2.1.0 candidates.</p>
-<h3 id="added">Added</h3>
+<h3 id="added-1">Added</h3>
 <ul>
 <li>
 <p>Add an output-engine selector: preset, enhanced control-flow flattening, or
@@ -222,7 +261,7 @@ depends on the font and is not guaranteed across editors.</p>
 <p>AO payload transport is encoding, not encryption. Runtime data remains observable.</p>
 </li>
 </ul>
-<h3 id="validation">Validation</h3>
+<h3 id="validation-1">Validation</h3>
 <ul>
 <li>
 <p>All 94 WASM/unit tests pass, including AO layouts, Unicode round trips,
@@ -231,7 +270,7 @@ execution/strict-fallback checks pass. CLI AO and flattening builds compile
 with official Luau and print the expected result. Client/engine build passes.</p>
 </li>
 <li>
-<p>No deployment. This draft does not establish deobfuscation resistance.</p>
+<p>Released to Cloudflare and GitHub Pages. No deobfuscation resistance is established.</p>
 </li>
 </ul>
 <h2 id="210--unreleased-superseded">[2.1.0] — Unreleased (superseded)</h2>
@@ -422,13 +461,13 @@ Preserve parenthesized single-result calls and fixed-width native subset cases.<
 <p><strong>Confidential</strong> — withheld to avoid aiding deobfuscation.</p>
 </li>
 </ul>
-<h3 id="limits">Limits</h3>
+<h3 id="limits-1">Limits</h3>
 <ul>
 <li>This removes an unnecessary compiler dependency on application globals. It does
 not prevent formatting, runtime instrumentation or observation of printed text.</li>
 </ul>
 <h2 id="1200--2026-12-28">[1.20.0] — 2026-12-28</h2>
-<h3 id="added-1">Added</h3>
+<h3 id="added-2">Added</h3>
 <ul>
 <li>
 <p>Add optional Apex private state frames and extra dispatch mixing. Each option
@@ -448,13 +487,13 @@ lazy private caches.</p>
 <p><strong>Confidential</strong> — withheld to avoid aiding deobfuscation.</p>
 </li>
 </ul>
-<h3 id="limits-1">Limits</h3>
+<h3 id="limits-2">Limits</h3>
 <ul>
 <li>Runtime state, API values and error branding remain observable. These changes
 do not establish LeakD immunity or prove devirtualization resistance.</li>
 </ul>
 <h2 id="1190--2026-12-28">[1.19.0] — 2026-12-28</h2>
-<h3 id="added-2">Added</h3>
+<h3 id="added-3">Added</h3>
 <ul>
 <li>
 <p>Add Apex, a higher-cost preset with two enhanced VMs and keyed internal call
@@ -469,7 +508,7 @@ console row, without an earlier level column.</p>
 <p><strong>Confidential</strong> — withheld to avoid aiding deobfuscation.</p>
 </li>
 </ul>
-<h3 id="limits-2">Limits</h3>
+<h3 id="limits-3">Limits</h3>
 <ul>
 <li>
 <p>Roblox controls timestamps, icons and stack-trace formatting. The thrown message
@@ -483,7 +522,7 @@ guaranteed resistance to a deobfuscator. Test actual products in Studio.</p>
 </li>
 </ul>
 <h2 id="1180--2026-12-28">[1.18.0] — 2026-12-28</h2>
-<h3 id="added-3">Added</h3>
+<h3 id="added-4">Added</h3>
 <ul>
 <li>
 <p>Randomize private VM storage layouts per build and combine eligible handlers
@@ -493,7 +532,7 @@ into small bounded groups. Retain compact preset limits and product behavior.</p
 <p><strong>Confidential</strong> — withheld to avoid aiding deobfuscation.</p>
 </li>
 </ul>
-<h3 id="limits-3">Limits</h3>
+<h3 id="limits-4">Limits</h3>
 <ul>
 <li>Layout changes and grouping do not hide values from a runtime owner or prevent
 formatters from assigning recognizable labels. Full Studio-product performance
@@ -510,7 +549,7 @@ builds, including single-letter names, while retaining compact preset budgets.</
 <p><strong>Confidential</strong> — withheld to avoid aiding deobfuscation.</p>
 </li>
 </ul>
-<h3 id="limits-4">Limits</h3>
+<h3 id="limits-5">Limits</h3>
 <ul>
 <li>Formatting tools can rename locals again, and runtime values remain observable.
 Randomized helper layouts do not establish confidentiality or LeakD immunity.</li>
@@ -531,7 +570,7 @@ stay with their decoder in the VM; runtime return values remain observable.</p>
 <p><strong>Confidential</strong> — withheld to avoid aiding deobfuscation.</p>
 </li>
 </ul>
-<h3 id="limits-5">Limits</h3>
+<h3 id="limits-6">Limits</h3>
 <ul>
 <li>A runtime owner can still observe values returned by VM calls, environment
 accesses and product APIs such as print. This reduces exposed interfaces and
@@ -548,7 +587,7 @@ and option variants, with product compatibility and output-limit validation.</p>
 <p><strong>Confidential</strong> — withheld to avoid aiding deobfuscation.</p>
 </li>
 </ul>
-<h3 id="limits-6">Limits</h3>
+<h3 id="limits-7">Limits</h3>
 <ul>
 <li>This fixes exposed helper placement and avoidable table exposure. It does not
 prevent inspection of values in an attacker-controlled runtime or establish
@@ -610,7 +649,7 @@ compiles table constructors and table-field function definitions
 </li>
 </ul>
 <h2 id="1130--2026-10-31">[1.13.0] — 2026-10-31</h2>
-<h3 id="added-4">Added</h3>
+<h3 id="added-5">Added</h3>
 <ul>
 <li>
 <p>Cloud Store (Beta): an owner-only way to keep a product&#x27;s code off the client
@@ -626,7 +665,7 @@ license must stay on your server.</p>
 </li>
 </ul>
 <h2 id="1121--2026-10-31">[1.12.1] — 2026-10-31</h2>
-<h3 id="added-5">Added</h3>
+<h3 id="added-6">Added</h3>
 <ul>
 <li>
 <p>The Bytecode VM (Beta) now compiles function definitions and calls to bytecode,
@@ -649,7 +688,7 @@ product strings are no longer present in plaintext.</p>
 </li>
 </ul>
 <h2 id="1120--2026-10-31">[1.12.0] — 2026-10-31</h2>
-<h3 id="added-6">Added</h3>
+<h3 id="added-7">Added</h3>
 <ul>
 <li>
 <p>Bytecode VM (Beta): a new experimental, opt-in protection mode. It is off by
@@ -674,7 +713,7 @@ output behaviour are unchanged.</p>
 </li>
 </ul>
 <h2 id="1100--2026-10-16">[1.10.0] — 2026-10-16</h2>
-<h3 id="added-7">Added</h3>
+<h3 id="added-8">Added</h3>
 <ul>
 <li>
 <p>MemeDump: an anti-dump pass in the Super and StudioUltra modes that frustrates
@@ -686,7 +725,7 @@ and whoever runs the script can still observe the values it uses.</p>
 </li>
 </ul>
 <h2 id="190--2026-10-16">[1.9.0] — 2026-10-16</h2>
-<h3 id="added-8">Added</h3>
+<h3 id="added-9">Added</h3>
 <ul>
 <li><code translate="no" v-pre>StudioUltra</code> preset: a maximum-cost mode with two VM layers (no third) and the
 widest opaque-predicate coverage. It is heavier and slower than Super, so keep
@@ -809,7 +848,7 @@ browser processing through WASM. Prometheus attribution retained on the platform
                             <svg xmlns="http://www.w3.org/2000/svg" class="mr-3" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" overflow="visible"><path d="M19 11H7.41l5.29-5.29a.996.996 0 10-1.41-1.41l-7 7a1 1 0 000 1.42l7 7a1.024 1.024 0 001.42-.01.996.996 0 000-1.41L7.41 13H19c.55 0 1-.45 1-1s-.45-1-1-1z" /><path fill="none" d="M0 0h24v24H0z" /></svg>
                             <span>
                                 <span class="block text-xs font-normal text-base-text-muted">Previous</span>
-                                <span class="block mt-1">Alvin&#39;s Obfuscator v​2.​2.​0</span>
+                                <span class="block mt-1">Alvin&#39;s Obfuscator v​2.​3.​0</span>
                             </span>
                         </a>
                     </div>
