@@ -5,6 +5,23 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [2.7.0] — 2026-12-30
+
+### Changed
+
+- Use exactly AO followed by one punctuation symbol and payload data. Remove the
+  format-version tag and extra alphanumeric marker from the payload prefix.
+- Partition actual VM handlers into bounded private regions, with randomized
+  decision trees and encoded routing records per function. Return handlers stay
+  inside the interpreter to preserve nil/multiple-return behavior. Apply this to
+  all four Bytecode presets, including Adaptive's fused instruction templates.
+- Stage token decoding through five private continuation phases with randomized
+  field keys, phase IDs, definition order, batch sizes and driver forms. Capture
+  loader helpers before the product runs and release temporary decode state.
+- Keep the existing 100 KB Bytecode minimum separate from these structural changes.
+  Padding does not establish analysis resistance. Luraph-equivalent resistance is
+  not certified; correctness and runtime cost are tested on trusted fixtures.
+
 ## [2.6.0] — 2026-12-30
 
 ### Changed
