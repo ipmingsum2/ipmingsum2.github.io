@@ -5,6 +5,17 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [2.8.1] — 2026-12-31
+
+### Changed
+
+- Replace the Bytecode layout selector with Standard and Strong (recommended)
+  protection presets, with descriptions of their actual processing differences.
+  Strong remains the default; keep mode selections independent.
+- Remove Adaptive, Compact, Columns and Mixed from the browser choices. Existing
+  low-level CLI/API layout inputs remain compatible. No resistance ranking has
+  been independently measured; preset names describe configured structure.
+
 ## [2.8.0] — 2026-12-31
 
 ### Changed
