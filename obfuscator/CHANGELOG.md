@@ -5,6 +5,22 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [2.8.0] — 2026-12-31
+
+### Changed
+
+- Improve on-demand Bytecode loading across all four presets and add an opt-in
+  Runtime API guard. Existing runtime/API visibility limits remain.
+- **Confidential** — withheld to avoid aiding deobfuscation.
+- Add an opt-in Bytecode/Luau API guard: reject ordinary Lua wrappers of print,
+  warn, error, pcall or require using native-origin metadata, then detect later
+  replacements. Legitimate wrappers also conflict; host metadata can be forged.
+- Add an optional Roblox-only Path2D conformance check to both modes. It runs once
+  with temporary invisible instances and cleans them up. Requires UI capabilities;
+  incomplete non-Roblox runtimes are rejected. It does not prove hooks are absent.
+- Retain the existing payload prefix and size rules. This reduces bulk materialization;
+  it does not prevent a host from observing strings when the product uses them.
+
 ## [2.7.0] — 2026-12-30
 
 ### Changed
