@@ -5,6 +5,27 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [3.2.0] — 2026-12-31
+
+### Changed
+
+- Require a private completion receipt from Flattening's optional Roblox
+  conformance probe. Empty callbacks and boolean stubs no longer pass solely
+  because pcall succeeded. Replace the final assertion dependency with explicit
+  failure control flow; retain bounded cleanup on success and failure.
+- Bound the StringVault, BraidedStrings and PayloadVault plaintext caches used
+  by the Studio/Super/Apex presets. Each decoder retains at most 16 cached values
+  by default and skips caching values larger than 1 KiB. Advanced CacheLimit
+  accepts 0 to disable caching or an integer up to 64. Encoding is unchanged.
+- Move enabled Bytecode API/Roblox preflight checks into its existing first
+  loader VM, before product dictionary/data processing and reader construction.
+  The encoded product gate requires the preflight receipt; Path2D runs once.
+  No extra VM layer is added. Failed preflight blocks access at the previous
+  reader-probe point; a host that passes/modifies checks can still collect reads.
+- Treat the supplied Apex assessment as historical v3.0.0 evidence. Exported
+  greeting behavior and used strings remain observable; cache bounds and check
+  acceptance fixes do not establish dump immunity or secure memory erasure.
+
 ## [3.1.0] — 2026-12-31
 
 ### Changed
