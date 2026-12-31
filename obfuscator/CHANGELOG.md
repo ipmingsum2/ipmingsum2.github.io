@@ -5,6 +5,26 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [3.0.0] — 2026-12-31
+
+### Changed
+
+- Match Bytecode preset names to Flattening: Studio, Studio Strong, Studio Max,
+  Super, Studio Ultra, Apex and Legacy Tamper. Add separate descriptions. Studio
+  Ultra preserves the previous full-fusion default; legacy preset aliases work.
+- Vary bounded fusion/template and handler-group budgets. Apex adds a second
+  handler routing stage; Bytecode Legacy Tamper checks handler-route identities
+  and raises errors on mismatches, without deliberate infinite loops.
+- Replace the old size filler with seven working, independently generated helper
+  VMs for decoder phases, directory validation and span parsing. Every Bytecode
+  preset, including Studio, uses this baseline. Require at least 100 KB of actual
+  generated protection; never fill payloads or append spaces to reach the size.
+- Consume the complete payload and reject leftover data. Explicit maximum caps
+  remain authoritative and can fail if they cannot fit the real baseline. This
+  architecture increases startup work; file size is not a security certificate.
+- Cache loader metadata separately from protected product constants, and yield
+  between bounded load batches when Roblox scheduling is available.
+
 ## [2.8.1] — 2026-12-31
 
 ### Changed
