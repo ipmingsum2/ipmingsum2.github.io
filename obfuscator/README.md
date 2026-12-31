@@ -1,4 +1,4 @@
-# Alvin's Obfuscator v3.0.0
+# Alvin's Obfuscator v3.1.0
 
 Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Prometheus
 

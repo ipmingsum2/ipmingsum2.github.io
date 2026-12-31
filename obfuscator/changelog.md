@@ -5,6 +5,33 @@ Based on Prometheus by Elias Oelschner, https://github.com/prometheus-lua/Promet
 Versioning starts at v1.5.7. Very major changes bump major, normal changes bump
 minor, and small changes bump patch; lower numbers reset after major/minor bumps.
 
+## [3.1.0] — 2026-12-31
+
+### Changed
+
+- Compile optional Bytecode Runtime API guard and Roblox Path2D checks into the
+  main payload's instruction prototypes, across every preset. Remove their native
+  standalone check blocks. Encoded startup gates require a private capability
+  result; deleting the invocation or replacing it with a boolean fails startup.
+- Perform selected API rechecks in the instruction stream before global accesses
+  and calls. Relocate branches and reserve private scratch registers so product
+  arguments, loops and returns remain intact. Keep checks outside instruction
+  fusion and clean up temporary UI after success or failure.
+- On an encoded check failure, invalidate the active prototype, overwrite cached
+  instruction cells with zero (an invalid opcode), then raise the prefixed error.
+  Subsequent instruction fetches reject that frame; do not run corrupted code or
+  deliberately hang. Overwriting these tables is not secure memory erasure.
+- Stop retaining one contiguous decoded product frame. Validate encoded tokens
+  once, retain sparse restart coordinates and decode on demand into at most two
+  128-byte windows. Keep one decoded product instruction page and remove the
+  persistent product constant cache. Loader VMs retain separate metadata caches.
+  This reduces a convenient dump point; instrumentation can still collect reads
+  or observe strings at use sites. Clearing references is not secure erasure.
+- Both options remain opt-in. This closes the standalone-block deletion gap; a
+  user controlling the interpreter or host can still alter checks and observe
+  values. Encoding, file size and nested VMs do not establish secrecy or immunity
+  to reverse engineering. Flattening's separate pipeline is unchanged.
+
 ## [3.0.0] — 2026-12-31
 
 ### Changed
